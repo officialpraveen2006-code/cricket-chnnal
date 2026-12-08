@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PitchPulse | Compact Cricket Analysis Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(3px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#060913] text-slate-100 flex items-center justify-center p-2 sm:p-4">
+
+    <!-- Compact 400px Single-Screen Mobile App Container -->
+    <div class="w-full max-w-[400px] bg-[#0B1120] rounded-3xl border border-slate-800/90 shadow-2xl overflow-hidden flex flex-col justify-between p-3.5 space-y-2.5">
+
+        <!-- 1. Minimal Top Header -->
+        <header class="flex items-center justify-between pb-2 border-b border-slate-800/80">
+            <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-[#10B981] flex items-center justify-center shadow-md shadow-[#10B981]/20">
+                    <svg class="w-4 h-4 text-[#0B1120]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                    </svg>
+                </div>
+                <span class="font-extrabold text-sm tracking-tight text-white">PitchPulse</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#10B981]/15 border border-[#10B981]/30 text-[#10B981] text-[10px] font-bold tracking-wide uppercase flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
+                Edu Hub
+            </span>
+        </header>
+
+        <!-- 2. Compact Hero Headline -->
+        <section class="text-left">
+            <h1 class="text-lg font-extrabold text-white leading-tight">
+                Learn Cricket <span class="text-[#10B981]">Match Analysis</span>
+            </h1>
+            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                Decode pitch stats, dew impact & probability models for smart sports research.
+            </p>
+        </section>
+
+        <!-- 3. Single Interactive Case Study Card (IND vs AUS • T20) -->
+        <section class="bg-slate-900/90 rounded-2xl border border-slate-800 p-2.5 space-y-2">
+            <!-- Match Header -->
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-400 font-extrabold text-[11px]">IND</span>
+                    <span class="text-[10px] font-bold text-slate-500">VS</span>
+                    <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 font-extrabold text-[11px]">AUS</span>
+                </div>
+                <span class="text-[10px] font-semibold text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md">
+                    IND vs AUS • T20
+                </span>
+            </div>
+
+            <!-- Toggle Tabs -->
+            <div class="grid grid-cols-2 bg-[#0B1120] p-1 rounded-xl border border-slate-800 gap-1">
+                <button onclick="switchTab('pitch')" id="btn-pitch" class="py-1.5 rounded-lg text-[11px] font-bold bg-[#10B981] text-[#0B1120] transition-all">
+                    Pitch Report
+                </button>
+                <button onclick="switchTab('prob')" id="btn-prob" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition-all">
+                    Win Probability
+                </button>
+            </div>
+
+            <!-- Tab 1: Pitch Report -->
+            <div id="view-pitch" class="fade-in space-y-2 pt-0.5">
+                <div class="flex justify-between items-center text-[11px]">
+                    <span class="font-bold text-[#10B981]">75% Batting Friendly</span>
+                    <span class="text-slate-400">Avg 1st Inn: <strong class="text-white">188</strong></span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden flex">
+                    <div class="bg-[#10B981] h-full rounded-l-full" style="width: 75%"></div>
+                    <div class="bg-slate-600 h-full" style="width: 25%"></div>
+                </div>
+                <p class="text-[11px] text-slate-300 bg-slate-800/60 px-2.5 py-1.5 rounded-lg border border-slate-700/50 leading-snug">
+                    <strong class="text-amber-400">Dew Note:</strong> Heavy evening dew in 2nd innings skids the ball onto the bat, aiding chasers.
+                </p>
+            </div>
+
+            <!-- Tab 2: Win Probability -->
+            <div id="view-prob" class="hidden fade-in space-y-2 pt-0.5">
+                <div class="flex justify-between items-center text-[11px]">
+                    <span class="font-extrabold text-blue-400">IND 62%</span>
+                    <span class="text-[10px] text-slate-400">Pre-Toss Data Edge</span>
+                    <span class="font-extrabold text-amber-400">38% AUS</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden flex p-0.5">
+                    <div class="bg-blue-500 h-full rounded-l-full" style="width: 62%"></div>
+                    <div class="bg-amber-500 h-full rounded-r-full" style="width: 38%"></div>
+                </div>
+                <p class="text-[11px] text-slate-300 bg-slate-800/60 px-2.5 py-1.5 rounded-lg border border-slate-700/50 leading-snug">
+                    <strong class="text-[#10B981]">Model Factor:</strong> Superior home death-over economy (8.2) & powerplay strike rate boost India's edge.
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. Quick 3-Pill Horizontal Strip -->
+        <section class="grid grid-cols-3 gap-1.5">
+            <div class="bg-slate-900/80 border border-slate-800 rounded-xl py-2 px-1.5 text-center">
+                <span class="block text-xs mb-0.5">🌱</span>
+                <span class="text-[10px] font-bold text-slate-200 block leading-tight">Pitch & Dew</span>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800 rounded-xl py-2 px-1.5 text-center">
+                <span class="block text-xs mb-0.5">📈</span>
+                <span class="text-[10px] font-bold text-slate-200 block leading-tight">Player Form</span>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800 rounded-xl py-2 px-1.5 text-center">
+                <span class="block text-xs mb-0.5">⚔️</span>
+                <span class="text-[10px] font-bold text-slate-200 block leading-tight">Matchups</span>
+            </div>
+        </section>
+
+        <!-- 5. Interactive Quick Poll -->
+        <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 space-y-2">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Toss Winner Should?</span>
+                <span class="text-[10px] text-[#10B981] font-semibold">Quick Check</span>
+            </div>
+
+            <div id="poll-buttons" class="grid grid-cols-2 gap-2">
+                <button onclick="answerPoll('bat')" class="py-1.5 px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] border border-slate-700 text-xs font-bold text-slate-200 transition-all">
+                    Bat First
+                </button>
+                <button onclick="answerPoll('bowl')" class="py-1.5 px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] border border-slate-700 text-xs font-bold text-slate-200 transition-all">
+                    Bowl First
+                </button>
+            </div>
+
+            <!-- Instant Analytical Tip (Hidden until clicked) -->
+            <div id="poll-tip" class="hidden fade-in p-2 rounded-xl bg-[#10B981]/10 border border-[#10B981]/30 text-[11px] text-slate-200 leading-snug">
+                <div class="flex items-center justify-between mb-0.5">
+                    <span id="tip-title" class="font-bold text-[#10B981]"></span>
+                    <button onclick="resetQuickPoll()" class="text-[10px] text-slate-400 underline hover:text-white">Retry</button>
+                </div>
+                <p id="tip-body" class="text-slate-300"></p>
+            </div>
+        </section>
+
+        <!-- 6. Prominent Telegram Join CTA Button -->
+        <a href="https://t.me/+iXqVng44r5tiNDc1" target="_blank" rel="noopener noreferrer"
+           class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#229ED9] to-[#1D8CC2] hover:from-[#28A8E5] hover:to-[#229ED9] active:scale-[0.98] text-white font-bold text-xs shadow-lg shadow-[#229ED9]/25 border border-[#38BDF8]/30 flex items-center justify-center gap-2 transition-all">
+            <!-- Official Telegram Paper-Plane SVG Icon -->
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+            <span>Join Telegram Channel</span>
+        </a>
+
+        <!-- Compact Educational-Only Footer Disclaimer -->
+        <footer class="pt-1 border-t border-slate-800/80 text-center">
+            <p class="text-[10px] text-slate-500 leading-tight">
+                <strong class="text-slate-400">Educational Only:</strong> Data models for sports learning & fantasy research. No real-money betting or gambling promoted.
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Toggle between Pitch Report and Win Probability
+        function switchTab(tab) {
+            const pitchBtn = document.getElementById('btn-pitch');
+            const probBtn = document.getElementById('btn-prob');
+            const pitchView = document.getElementById('view-pitch');
+            const probView = document.getElementById('view-prob');
+
+            if (tab === 'pitch') {
+                pitchBtn.className = 'py-1.5 rounded-lg text-[11px] font-bold bg-[#10B981] text-[#0B1120] transition-all';
+                probBtn.className = 'py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition-all';
+                pitchView.classList.remove('hidden');
+                probView.classList.add('hidden');
+            } else {
+                probBtn.className = 'py-1.5 rounded-lg text-[11px] font-bold bg-[#10B981] text-[#0B1120] transition-all';
+                pitchBtn.className = 'py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition-all';
+                probView.classList.remove('hidden');
+                pitchView.classList.add('hidden');
+            }
+        }
+
+        // Instant Analytical Tip for Quick Poll
+        function answerPoll(choice) {
+            const btns = document.getElementById('poll-buttons');
+            const tipBox = document.getElementById('poll-tip');
+            const tipTitle = document.getElementById('tip-title');
+            const tipBody = document.getElementById('tip-body');
+
+            btns.classList.add('hidden');
+            tipBox.classList.remove('hidden');
+
+            if (choice === 'bowl') {
+                tipTitle.textContent = 'Optimal Data Choice (66% Win Edge)';
+                tipBody.textContent = 'With high 2nd-innings dew and 75% batting ease, chasing teams negate spin grip and score faster under lights.';
+            } else {
+                tipTitle.textContent = 'High-Risk Strategy (34% Win Edge)';
+                tipBody.textContent = 'Batting first only works if the team posts 200+, as evening dew makes defending 180 difficult for bowlers.';
+            }
+        }
+
+        function resetQuickPoll() {
+            document.getElementById('poll-tip').classList.add('hidden');
+            document.getElementById('poll-buttons').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
